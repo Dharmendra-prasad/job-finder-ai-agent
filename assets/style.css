@@ -1,0 +1,969 @@
+
+/* ==================================================
+   1. APPLICATION BACKGROUND
+   ================================================== */
+
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #0B1120 0%,
+        #111827 100%
+    );
+}
+
+
+/* ==================================================
+   2. RESPONSIVE APPLICATION LAYOUT
+   ================================================== */
+
+[data-testid="stMain"] {
+    height: 100dvh;
+    overflow-y: auto;
+}
+
+/* Main content container */
+[data-testid="stMainBlockContainer"] {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 100% !important;
+
+    height: 100%;
+    min-height: 0;
+
+    padding-top: 4rem !important;
+    padding-bottom: 1rem !important;
+
+    padding-left: clamp(1rem, 3vw, 4rem) !important;
+    padding-right: clamp(1rem, 3vw, 4rem) !important;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main vertical layout */
+[data-testid="stMainBlockContainer"]
+> [data-testid="stVerticalBlock"] {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+
+/* ==================================================
+   3. APPLICATION HEADER
+   ================================================== */
+
+.st-key-sticky_header {
+    position: relative !important;
+
+    flex: 0 0 auto !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    padding-bottom: 0;
+}
+
+/* Header label */
+.app-label {
+    color: #818CF8;
+
+    font-size: clamp(10px, 1vw, 14px);
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+/* Application title */
+.app-title {
+    font-size: clamp(26px, 3vw, 48px);
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #818CF8,
+        #38BDF8,
+        #22D3EE
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+    width: fit-content;
+}
+
+/* Application subtitle */
+.app-subtitle {
+    color: #94A3B8;
+
+    font-size: clamp(13px, 1.2vw, 18px);
+
+    margin-bottom: 12px;
+}
+
+/* Header divider */
+.app-divider {
+    border: none;
+    border-bottom: 1px solid #263449;
+
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+
+/* ==================================================
+   4. SIDEBAR
+   ================================================== */
+
+[data-testid="stSidebar"] {
+    background: #111827;
+
+    border-right: 1px solid #263449;
+}
+
+
+/* ==================================================
+   5. DYNAMIC SCROLLABLE CHAT AREA
+   ================================================== */
+
+.st-key-chat_area {
+    flex: 1 1 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background: transparent !important;
+
+    padding-right: 8px;
+}
+
+/* Allow the Streamlit wrapper to shrink and expand */
+[data-testid="stMainBlockContainer"]
+[data-testid="stVerticalBlock"]
+> [data-testid="stLayoutWrapper"]:has(.st-key-chat_area) {
+
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+
+/* ==================================================
+   6. CHAT MESSAGE STYLING
+   ================================================== */
+
+[data-testid="stChatMessage"] {
+    background: #151F30;
+
+    border: 1px solid #263449;
+    border-radius: 16px;
+
+    padding: clamp(12px, 1.5vw, 20px);
+
+    margin-bottom: 12px;
+}
+
+/* Chat text */
+[data-testid="stChatMessage"] p {
+    font-size: 1rem;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* User avatar */
+[data-testid="stChatMessageAvatarUser"] {
+    background-color: #312E81;
+    color: #A5B4FC;
+}
+
+/* Assistant avatar */
+[data-testid="stChatMessageAvatarAssistant"] {
+    background-color: #164E63;
+    color: #22D3EE;
+}
+
+
+/* ==================================================
+   7. BUTTON STYLING
+   ================================================== */
+
+.stButton > button {
+    background: linear-gradient(
+        90deg,
+        #4F46E5,
+        #6366F1
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 600;
+    min-height: 44px;
+
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #4338CA;
+
+    color: white;
+
+    box-shadow: 0 4px 15px #6366F140;
+}
+
+
+/* ==================================================
+   8. CHAT INPUT AREA
+   ================================================== */
+
+.st-key-chat_input_area {
+    flex: 0 0 auto !important;
+
+    background: transparent !important;
+
+    padding-top: 8px;
+    padding-bottom: 4px;
+}
+
+/* Chat input styling */
+[data-testid="stChatInput"] {
+    border-radius: 14px;
+    width: 100%;
+}
+
+
+/* ==================================================
+   9. CUSTOM SCROLLBAR
+   ================================================== */
+
+.st-key-chat_area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.st-key-chat_area::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+.st-key-chat_area::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+.st-key-chat_area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* ==================================================
+   10. MOBILE AND SMALL SCREEN RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        padding-top: 4rem !important;
+        padding-bottom: 0.75rem !important;
+
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .app-title {
+        font-size: 28px;
+        letter-spacing: -0.8px;
+    }
+
+    .app-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .app-subtitle {
+        font-size: 14px;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .st-key-chat_area {
+        padding-right: 4px;
+    }
+}
+
+
+/* ==================================================
+   11. SHORT VIEWPORT FALLBACK
+   ================================================== */
+
+@media (max-height: 550px) {
+
+    [data-testid="stMainBlockContainer"] {
+        height: auto;
+        min-height: 100%;
+    }
+
+    .st-key-chat_area {
+        min-height: 180px !important;
+    }
+
+    .app-title {
+        font-size: 26px;
+    }
+
+    .app-subtitle {
+        margin-bottom: 6px;
+    }
+}
+
+
+/* ==================================================
+   12. RESPONSIVE WELCOME SCREEN
+   ================================================== */
+
+.welcome-section {
+    text-align: center;
+    width: 100%;
+    padding: clamp(16px, 5vh, 60px) 12px 28px;
+}
+
+/* Welcome icon */
+.welcome-icon {
+    font-size: clamp(32px, 4vw, 52px);
+    color: #818CF8;
+    margin-bottom: 12px;
+}
+
+/* Welcome heading */
+.welcome-title {
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 700;
+    color: #F1F5F9;
+    letter-spacing: -1px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+/* Welcome description */
+.welcome-subtitle {
+    font-size: clamp(14px, 1.2vw, 18px);
+    color: #94A3B8;
+    line-height: 1.6;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   RESPONSIVE SUGGESTION GRID
+   ================================================== */
+
+.st-key-welcome_cards {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto;
+    padding: 4px;
+}
+
+/* Automatically adjust columns to available width */
+.st-key-welcome_cards[data-testid="stVerticalBlock"],
+.st-key-welcome_cards > [data-testid="stVerticalBlock"] {
+
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+    gap: clamp(12px, 1.5vw, 24px);
+
+    align-items: stretch;
+}
+
+/* Allow grid items to resize */
+.st-key-welcome_cards [data-testid="stElementContainer"] {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+
+/* ==================================================
+   SUGGESTION CARD DESIGN
+   ================================================== */
+
+.st-key-welcome_cards .stButton {
+    width: 100%;
+    height: 100%;
+}
+
+.st-key-welcome_cards .stButton > button {
+
+    background: linear-gradient(
+        145deg,
+        #151F30,
+        #182335
+    );
+
+    border: 1px solid #334155;
+    border-radius: 18px;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: clamp(100px, 15vh, 160px);
+
+    padding: clamp(16px, 2vw, 28px);
+
+    color: #F1F5F9;
+
+    text-align: left;
+    justify-content: flex-start;
+    align-items: center;
+
+    transition: all 0.2s ease;
+}
+
+/* Card text */
+.st-key-welcome_cards .stButton > button p {
+
+    text-align: left;
+
+    font-size: clamp(13px, 1vw, 16px);
+
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: #94A3B8;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Card heading */
+.st-key-welcome_cards .stButton > button strong {
+
+    display: block;
+
+    font-size: clamp(16px, 1.3vw, 20px);
+
+    font-weight: 600;
+    color: #F1F5F9;
+
+    margin-bottom: 8px;
+}
+
+/* Card hover effect */
+.st-key-welcome_cards .stButton > button:hover {
+
+    background: #1E293B;
+
+    border-color: #818CF8;
+
+    box-shadow: 0 4px 24px #6366F125;
+
+    transform: translateY(-2px);
+}
+
+/* Keyboard accessibility */
+.st-key-welcome_cards .stButton > button:focus-visible {
+    outline: 2px solid #818CF8;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   SMALL SCREEN OPTIMIZATION
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .welcome-section {
+        padding: 16px 8px 20px;
+    }
+
+    .welcome-title {
+        font-size: 24px;
+    }
+
+    .welcome-subtitle {
+        font-size: 14px;
+    }
+
+    .st-key-welcome_cards .stButton > button {
+        min-height: 100px;
+        padding: 16px;
+    }
+}
+
+/* Reduce spacing on short browser windows */
+@media (max-height: 650px) {
+
+    .welcome-section {
+        padding-top: 12px;
+        padding-bottom: 16px;
+    }
+
+    .welcome-icon {
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .st-key-welcome_cards .stButton > button {
+        min-height: 90px;
+    }
+}
+
+
+
+/* ==================================================
+   13. PROFESSIONAL SIDEBAR
+   ================================================== */
+
+.sidebar-title {
+    font-size: clamp(18px, 1.5vw, 24px);
+    font-weight: 700;
+    color: #F1F5F9;
+    margin-bottom: 6px;
+}
+
+.sidebar-subtitle {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-bottom: 20px;
+}
+
+.sidebar-section-label {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+
+/* Navigation buttons */
+
+.st-key-navigation_buttons .stButton > button {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    color: #E2E8F0;
+    min-height: 46px;
+
+    justify-content: flex-start;
+    padding-left: 16px;
+
+    transition: all 0.2s ease;
+}
+
+.st-key-navigation_buttons .stButton > button:hover {
+    background: #312E81;
+    border-color: #818CF8;
+    color: #FFFFFF;
+}
+
+.st-key-navigation_buttons .stButton > button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Resume uploader */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: #151F30;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #818CF8;
+}
+
+
+/* Resume status card */
+
+.resume-status-card {
+    background: #151F30;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 8px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #CBD5E1;
+    padding: 8px 0;
+}
+
+.status-active {
+    color: #34D399;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+
+/* Sidebar footer */
+
+.sidebar-footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 12px 0;
+}
+
+
+/* ==================================================
+   14. PREMIUM SIDEBAR BRANDING
+   ================================================== */
+
+.sidebar-brand-label {
+    color: #818CF8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.sidebar-title {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.3;
+
+    background: linear-gradient(
+        90deg,
+        #818CF8,
+        #38BDF8,
+        #22D3EE
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+.sidebar-subtitle {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+
+/* ==================================================
+   15. DEVELOPER FOOTER
+   ================================================== */
+
+.sidebar-footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 16px 0;
+}
+
+.developer-label {
+    color: #94A3B8;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    margin-top: 14px;
+}
+
+.developer-name {
+    color: #A5B4FC;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   16. PROFESSIONAL DEVELOPER FOOTER
+   ================================================== */
+
+.sidebar-footer {
+    text-align: center;
+    padding: 20px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.powered-label {
+    color: #94A3B8;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Technology stack */
+
+.tech-stack {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tech-stack span {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #CBD5E1;
+}
+
+.footer-divider {
+    height: 1px;
+    background: #263449;
+    margin: 20px 0;
+}
+
+/* Developer information */
+
+.developer-label {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-bottom: 6px;
+}
+
+.developer-name {
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 700;
+    color: #A5B4FC;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.developer-role {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+/* LinkedIn profile button */
+
+.sidebar-footer .linkedin-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 8px;
+
+    background: rgba(10, 102, 194, 0.08);
+    border: 1px solid #0A66C2;
+    border-radius: 10px;
+
+    color: #93C5FD !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.sidebar-footer .linkedin-link:hover {
+    background: #0A66C2;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 20px rgba(10, 102, 194, 0.3);
+    transform: translateY(-2px);
+}
+
+.linkedin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+
+    background: #0A66C2;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Application version */
+
+.app-version {
+    font-size: 10px;
+    color: #64748B;
+    letter-spacing: 0.5px;
+    margin-top: 20px;
+}
+
+/* ==================================================
+   17. SIDEBAR DIVIDER SPACING
+   ================================================== */
+
+[data-testid="stSidebar"] hr {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+/* Reduce extra space before the footer */
+
+.sidebar-footer {
+    padding-top: 8px !important;
+}
+
+
+/* ==================================================
+   18. HEADER BACK NAVIGATION
+   ================================================== */
+
+.st-key-back_navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.st-key-back_navigation .stButton {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.st-key-back_navigation .stButton > button {
+    background: #151F30;
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+    width: clamp(38px, 3.5vw, 50px) !important;
+    height: clamp(38px, 3.5vw, 50px) !important;
+
+    min-height: 0;
+    padding: 0 !important;
+
+    color: #A5B4FC;
+    box-shadow: none;
+
+    transition: all 0.2s ease;
+}
+
+.st-key-back_navigation .stButton > button p {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.st-key-back_navigation .stButton > button:hover {
+    background: #312E81;
+    border-color: #818CF8;
+    color: #FFFFFF;
+
+    box-shadow: 0 4px 15px #6366F130;
+    transform: translateX(-2px);
+}
+
+.st-key-back_navigation .stButton > button:active {
+    transform: scale(0.95);
+}
+
+
+/* ==================================================
+   GRADIENT BACK NAVIGATION BUTTON
+   ================================================== */
+
+.st-key-back_home_button button {
+    background: linear-gradient(
+        135deg,
+        #6366F1,
+        #0891B2
+    ) !important;
+
+    border: 1px solid #818CF8 !important;
+    color: #FFFFFF !important;
+
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+/* Arrow styling */
+
+.st-key-back_home_button button p {
+    color: #FFFFFF !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+
+/* Hover effect */
+
+.st-key-back_home_button button:hover {
+    background: linear-gradient(
+        135deg,
+        #818CF8,
+        #22D3EE
+    ) !important;
+
+    border-color: #22D3EE !important;
+    box-shadow: 0 4px 20px rgba(34, 211, 238, 0.35);
+
+    transform: translateX(-3px);
+}
+
+/* Rounded rectangular back button */
+
+.st-key-back_home_button button {
+    width: 76px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+
+    border-radius: 15px !important;
+    padding: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
