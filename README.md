@@ -12,11 +12,13 @@ real-time job discovery and personalized resume analysis.
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Memory-6366F1)
 ![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B)
-![Version](https://img.shields.io/badge/Version-1.0.0-22D3EE)
+![Version](https://img.shields.io/badge/Version-1.0.1-22D3EE)
 
 ## 🌐 Live Demo
 
-Coming soon — Streamlit Community Cloud.
+Experience the Job Finder AI Agent live on Streamlit Cloud.
+
+[![Launch App](https://img.shields.io/badge/Launch-Live_Application-FF4B4B?logo=streamlit&logoColor=white)](https://job-finder-ai-agent.streamlit.app/)
 
 ## 📌 Project Overview
 
@@ -143,6 +145,36 @@ preferences and technical skills.
 Retrieved job listings are filtered and scored before
 being provided to the language model.
 
+
+## ⚡ API Reliability and Performance
+
+The application implements several mechanisms to improve
+API reliability and reduce unnecessary network requests.
+
+| Feature | Implementation |
+|---|---|
+| API Response Caching | 15-minute TTL |
+| Rate Limit Protection | Shared cooldown mechanism |
+| Retry-After Support | Dynamic cooldown duration |
+| Default Cooldown | 300 seconds |
+| Request Timeout | 30 seconds |
+| Thread Safety | Threading Lock |
+| Error Handling | Structured API error responses |
+
+Successful API responses are cached and reused across
+user sessions within the same server process.
+
+This reduces redundant API requests while maintaining
+independent job filtering and relevance scoring for
+each user.
+
+The application also handles HTTP 429, connection
+failures and request timeouts gracefully.
+
+Job availability remains dependent on the external
+API and its rate limits.
+
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
@@ -198,7 +230,7 @@ job-finder-ai-agent/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Dharmendra-prasad/job-finder-ai-agent.git
 cd job-finder-ai-agent
 ```
 

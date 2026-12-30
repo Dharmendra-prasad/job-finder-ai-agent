@@ -358,8 +358,7 @@ with st.sidebar:
     Connect on LinkedIn ↗
     </a>
 
-    <div class="app-version">Job Finder AI · Version 1.0</div>
-
+    <div class="app-version">Job Finder AI · Version 1.0.1</div>
     </div>
         """.strip().replace("\n\n", "\n"),
         unsafe_allow_html=True
